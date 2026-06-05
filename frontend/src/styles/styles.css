@@ -1,0 +1,635 @@
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  padding-top: 95px;
+
+  font-family: "Poppins", "Segoe UI", Arial, Helvetica, sans-serif;
+
+  background: #0a0a0a;
+  color: #fafafa;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  padding: 15px 40px;
+
+  background: #000000;
+  border-bottom: 2px solid #c9a03d;
+
+  flex-wrap: wrap;
+
+  z-index: 9999;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+.navbar h2 {
+  cursor: default;
+}
+.navbar a,
+.navbar a:visited {
+  color: #e7d109c6;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #136b19;
+}
+
+.navbar a:active {
+  color: #c9a03d;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-logo {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid #0f0f0f;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* CONTENIDO */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  margin-top: 120px;
+  padding: 0 25px;
+}
+
+h1 {
+  color: #c9a03d;
+  font-size: 36px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* CARDS Y FORMULARIOS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* Degradado sutil para cards */
+.card,
+.item,
+.form {
+  background: linear-gradient(135deg, #e8ae00fc 0%, #060606 100%);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(201, 160, 61, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #c9a03d;
+  box-shadow: 0 12px 28px rgba(201, 160, 61, 0.2);
+}
+
+/* Degradado oscuro elegante para formularios */
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+  background: linear-gradient(145deg, #0a0a0a 0%, #151515 100%);
+  border: 1px solid rgba(201, 160, 61, 0.25);
+}
+
+.form input,
+.form select {
+  padding: 12px 15px;
+  background: linear-gradient(145deg, #1f1f1f 0%, #181818 100%);
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.form select {
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #c9a03d;
+}
+
+.form select option {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.form input:focus,
+.form select:focus {
+  outline: none;
+  border-color: #c9a03d;
+  background: linear-gradient(145deg, #222 0%, #1a1a1a 100%);
+  box-shadow: 0 0 8px rgba(201, 160, 61, 0.3);
+}
+
+.form input::placeholder {
+  color: #666;
+}
+
+.list {
+  display: grid;
+  gap: 15px;
+}
+
+/* Degradado con acento dorado en el borde izquierdo */
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(135deg, #141414 0%, #0c0c0c 100%);
+  border-left: 4px solid #c9a03d;
+  border-radius: 12px;
+  padding: 18px;
+  transition: all 0.2s ease;
+}
+
+.item:hover {
+  transform: translateX(5px);
+  border-left-width: 6px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #101010 100%);
+}
+/* LOGIN */
+.login-container {
+  min-height: 100vh;
+  background-image: url("../Img/Fondos/login-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.login-overlay {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 450px;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(12px);
+  padding: 45px 40px;
+  border-radius: 28px;
+  box-shadow: 0 25px 45px rgba(202, 132, 11, 0.749);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border: 1px solid rgba(201, 160, 61, 0.3);
+}
+
+.login-card input {
+  padding: 14px 16px;
+  background: #2a2a2a;
+  border: 1px solid #dfb80a;
+  border-radius: 40px;
+  color: #f9f3f3;
+  font-size: 15px;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #c9a03d;
+  background: #1f1f1f;
+}
+
+.login-card button {
+  padding: 14px;
+  border: none;
+  border-radius: 40px;
+  background: #c9a03d;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  color: #090909;
+  transition: all 0.3s ease;
+}
+
+.login-card button:hover {
+  background: #b58b2d;
+  transform: scale(1.02);
+}
+
+.logo-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logo-img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 8px rgba(201, 160, 61, 0.5));
+}
+
+.logo-login h1 {
+  margin: 0;
+  color: #c9a03d;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo-login span {
+  color: #aaa;
+  font-size: 14px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.error {
+  background: #2a0a0a;
+  color: #e08e8e;
+  padding: 12px;
+  border-radius: 40px;
+  text-align: center;
+  border-left: 3px solid #c9a03d;
+}
+
+/* DASHBOARD */
+.dashboard-bg {
+  min-height: calc(100vh - 80px);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.dashboard-overlay {
+  min-height: calc(100vh - 80px);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 60px;
+}
+
+.dashboard-overlay h1 {
+  color: #c9a03d;
+  font-size: 52px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.dashboard-overlay p {
+  font-size: 18px;
+  margin-bottom: 35px;
+  color: #ccc;
+}
+
+.dashboard-overlay .card {
+  background: rgba(26, 26, 26, 0.95);
+  color: #e0e0e0;
+  border: 1px solid #c9a03d;
+}
+
+/*Logo Dashboard*/
+.navbar-logo {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid #000000;
+
+  animation: caerLogo 1s ease-out;
+}
+
+@keyframes caerLogo {
+  0% {
+    transform: translateY(-200px) rotate(-20deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(20px) rotate(5deg);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.navbar-logo:hover {
+  animation: logoHover 0.6s ease;
+  cursor: pointer;
+}
+
+@keyframes logoHover {
+  0% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-10px);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+
+  75% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+/*iconos DASBOARD*/
+.dashboard-card:hover .module-icon {
+  animation: saltoIcono 0.6s ease;
+}
+
+
+
+@keyframes saltoIcono {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  25% {
+    transform: translateY(-12px) scale(1.1);
+  }
+
+  50% {
+    transform: translateY(0) scale(1);
+  }
+
+  75% {
+    transform: translateY(-6px) scale(1.05);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+/*iconos dasboard*/
+.module-icon {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.dashboard-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-8px);
+  border-color: #c9a03d;
+  box-shadow: 0 15px 30px rgba(201, 160, 61, 0.25);
+}
+/*BPTONES EÑINAR Y EDITAR CLIUENTE*/
+.acciones-cliente {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.btn-icono {
+  width: 55px;
+  height: 55px;
+
+  border: none;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.btn-editar {
+  background: #ffffff;
+}
+
+.btn-eliminar {
+  background: #f8f8f8;
+}
+
+.btn-icono:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+
+.icono-accion {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* ESTADISTICAS DASHBOARD */
+
+/* ESTADISTICAS DASHBOARD */
+
+.card h1 {
+  margin-top: 10px;
+  font-size: 42px;
+  color: #c9a03d;
+}
+
+.card h3 {
+  margin-bottom: 5px;
+}/* ESTADISTICAS DASHBOARD */
+
+.card h1 {
+  margin-top: 10;
+  font-size: 15px;
+  color: #000000;
+}
+
+.card h3 {
+  margin-bottom: 5px;
+}
+/* BOTONES FORMULARIO */
+
+.acciones-formulario {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.btn-icono-form {
+  width: 60px;
+  height: 60px;
+
+  border: none;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.btn-guardar {
+  background: #ffffff;
+}
+
+.btn-actualizar {
+  background: #ffffff;
+}
+
+.btn-cancelar {
+  background: #ffffff;
+}
+
+.btn-icono-form:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+
+.btn-guardar:hover {
+  box-shadow: 0 10px 20px rgb(0, 0, 0);
+}
+
+.btn-actualizar:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn-cancelar:hover {
+  box-shadow: 0 10px 20px rgba(5, 5, 5, 0.4);
+}
+
+.icono-form {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+/*BARBEROSS BOTONES*/
+.input-busqueda {
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  background: #222;
+  border: 1px solid #333;
+  color: #e0e0e0;
+}
+
+.input-busqueda:focus {
+  outline: none;
+  border-color: #c9a03d;
+}
+/*citas y botones etc*/
+.acciones-cita {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.btn-cita {
+  border: none;
+  padding: 11px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cita:hover {
+  transform: translateY(-3px);
+}
+
+.confirmar {
+  background: #2e7d32;
+  color: white;
+}
+
+.cancelar {
+  background: #c62828;
+  color: white;
+}
+
+.reprogramar {
+  background: #c9a03d;
+  color: #000;
+}
+
+.btn-buscar-cliente {
+  background: #c9a03d;
+  color: #000;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cliente-encontrado {
+  background: linear-gradient(135deg, #141414 0%, #0c0c0c 100%);
+  border-left: 4px solid #2e7d32;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cliente-ok {
+  background: #0f2d17;
+  color: #8ee09a;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.cliente-error {
+  background: #2a0a0a;
+  color: #e08e8e;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
